@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calm - Guided Productivity</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <header class="top-bar">
+        <div class="logo">🌱 calm</div>
+        <div class="top-right">
+            <div class="streak">🔥 <span id="streakCount">0</span> days</div>
+            <div class="timer" id="pomodoroTimer">
+                <span id="timerDisplay">25:00</span>
+                <button id="timerBtn" class="timer-btn">Start</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav>
+                <a href="#today" class="nav-link active" data-page="today">📅 Today</a>
+                <a href="#music" class="nav-link" data-page="music">🎵 Music</a>
+                <a href="#notes" class="nav-link" data-page="notes">📝 Notes</a>
+                <a href="#progress" class="nav-link" data-page="progress">📊 Progress</a>
+                <a href="#calendar" class="nav-link" data-page="calendar">🗓️ Calendar</a>
+                <a href="#focus" class="nav-link" data-page="focus">🎬 Focus</a>
+                <a href="#settings" class="nav-link" data-page="settings">⚙️ Settings</a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- TODAY PAGE -->
+            <section id="page-today" class="page active">
+                <h1>Today - <span id="templateName">Study Day</span></h1>
+                
+                <div class="template-selector">
+                    <select id="templateSelect">
+                        <option value="Study Day">Study Day</option>
+                        <option value="Creative Day">Creative Day</option>
+                        <option value="Work Day">Work Day</option>
+                    </select>
+                </div>
+
+                <div class="today-grid">
+                    <div class="tasks-column">
+                        <div class="info-cards">
+                            <div class="card">
+                                <h3>🐼 Today</h3>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="weekProgress"></div>
+                                </div>
+                                <p><span id="completedCount">0</span>/<span id="totalCount">0</span> tasks done</p>
+                            </div>
+
+
+                        </div>
+                        <div class="tasks-container">
+                            <h2>Your Tasks</h2>
+                            <div id="tasksList"></div>
+                            <div class="add-task-row">
+                                <div class="add-left">
+                                    <button id="addTaskBtn" class="btn-primary small">+ Add Task</button>
+                                    <p class="encouragement" id="encouragementMsg" style="display:none;">Great job — you've reached your daily goal of <strong>3</strong> tasks. Complete a task to add more.</p>
+                                </div>
+                                <div class="add-right">
+                                    <span class="lock-message" id="lockMessage" style="display: none;" aria-hidden="true">🔒 Complete a task to unlock more</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <aside class="today-pomodoro">
+                        <div class="card pomodoro-card" id="todayPomodoroCard">
+                            <h3>Pomodoro</h3>
+                            <div class="pomodoro-display" id="todayPomodoro">
+                                <svg class="pomodoro-ring" width="160" height="160" viewBox="0 0 120 120">
+                                    <circle class="ring-bg" cx="60" cy="60" r="54" fill="none" stroke="#f0f0f0" stroke-width="8" />
+                                    <circle class="ring" cx="60" cy="60" r="54" fill="none" stroke="#34495E" stroke-width="8" stroke-linecap="round" />
+                                </svg>
+                                <div class="pomodoro-center">
+                                    <span id="todayTimerDisplay">25:00</span>
+                                    <div class="pomodoro-sub">FOCUS TIME</div>
+                                </div>
+                            </div>
+                            <div class="pomodoro-controls">
+                                <button id="todayTimerBtn" class="timer-btn">Start</button>
+                                <button id="todayTimerReset" class="timer-btn">Reset</button>
+                            </div>
+
+                            <div class="pomodoro-settings">
+                                <label>Focus (min)
+                                    <input type="number" id="todaySettingFocus" min="1" value="25">
+                                </label>
+                                <label>Break (min)
+                                    <input type="number" id="todaySettingBreak" min="1" value="5">
+                                </label>
+                                <button id="todayApplySettings" class="btn-primary small">Apply</button>
+                            </div>
+
+                            <p class="pomodoro-mode" id="todayPomodoroMode">Focus</p>
+                        </div>
+                    </aside>
+                </div>
+
+                <button class="btn-focus" id="startFocusBtn">Start Focus Mode →</button>
+            </section>
+
+        <!-- Toast container for non-blocking messages -->
+        <div id="appToast" class="app-toast" style="display:none;"></div>
+            <section id="page-music" class="page">
+                <h1>Music & Sounds</h1>
+                <div class="music-grid">
+                    <div class="music-card" data-sound="rain">
+                        <div class="music-icon">🌧️</div>
+                        <h3>Rain</h3>
+                        <button class="play-btn" data-sound="rain">Play</button>
+                        <input type="range" class="volume-slider" min="0" max="100" value="50">
+                    </div>
+                    <div class="music-card" data-sound="cafe">
+                        <div class="music-icon">☕</div>
+                        <h3>Cafe</h3>
+                        <button class="play-btn" data-sound="cafe">Play</button>
+                        <input type="range" class="volume-slider" min="0" max="100" value="50">
+                    </div>
+                    <div class="music-card" data-sound="lofi">
+                        <div class="music-icon">🎵</div>
+                        <h3>Lo-fi</h3>
+                        <button class="play-btn" data-sound="lofi">Play</button>
+                        <input type="range" class="volume-slider" min="0" max="100" value="50">
+                    </div>
+                    <div class="music-card" data-sound="whitenoise">
+                        <div class="music-icon">📻</div>
+                        <h3>White Noise</h3>
+                        <button class="play-btn" data-sound="whitenoise">Play</button>
+                        <input type="range" class="volume-slider" min="0" max="100" value="50">
+                    </div>
+                </div>
+                <div id="nowPlaying" style="display: none;">
+                    Now playing: <span id="currentSound"></span>
+                </div>
+            </section>
+
+            <!-- NOTES PAGE -->
+            <section id="page-notes" class="page">
+                <h1>Quick Notes</h1>
+                <button id="addNoteBtn" class="btn-primary">+ Add Note</button>
+                <div id="notesList" class="notes-list"></div>
+                
+                <!-- Note Editor Modal -->
+                <div id="noteModal" class="modal" style="display: none;">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <input type="text" id="noteTitle" placeholder="Note title..." class="note-title-input">
+                        <textarea id="noteContent" placeholder="Write your note..." rows="10"></textarea>
+                        <button id="saveNoteBtn" class="btn-primary">Save</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PROGRESS PAGE -->
+            <section id="page-progress" class="page">
+                <h1>Your Progress</h1>
+                
+                <div class="streak-display">
+                    <h2>🔥 <span id="streakDisplay">0</span> Day Streak!</h2>
+                    <p>Keep it going!</p>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <h3>Today</h3>
+                        <div class="circular-progress">
+                            <span id="weekPercentage">0%</span>
+                        </div>
+                        <p><span id="weekCompleted">0</span>/<span id="weekTotal">0</span> tasks</p>
+                    </div>
+                </div>
+
+                <div class="week-chart">
+                    <h3>Last 7 Days</h3>
+                    <div id="weekChart" class="chart"></div>
+                </div>
+            </section>
+
+            <!-- CALENDAR PAGE -->
+            <section id="page-calendar" class="page">
+                <h1>Calendar</h1>
+                <div class="calendar-header">
+                    <button id="calPrev" class="btn-small">‹</button>
+                    <h3 id="calendarMonth">Month</h3>
+                    <button id="calNext" class="btn-small">›</button>
+                    <button id="addEventQuick" class="btn-primary small">+ Add Event</button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- JS will render the month grid here -->
+                </div>
+
+                <!-- Event Modal -->
+                <div id="eventModal" class="modal" style="display:none;">
+                    <div class="modal-content small-modal">
+                        <span class="close" id="closeEventModal">&times;</span>
+                        <h3 id="modalDate">Add Event</h3>
+                        <div class="modal-body">
+                            <input type="text" id="eventTitle" class="input-text" placeholder="Event title">
+                            <textarea id="eventNotes" class="input-text" placeholder="Notes (optional)" rows="5"></textarea>
+                        </div>
+                        <div class="modal-actions">
+                            <div style="flex:1"></div>
+                            <button id="deleteEventBtn" class="btn-danger" style="display:none;">Delete</button>
+                            <button id="saveEventBtn" class="btn-primary">Save</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOCUS PAGE -->
+            <section id="page-focus" class="page">
+                <h1>Focus Mode</h1>
+                
+                <div class="focus-container">
+                    <div class="video-section">
+                        <div class="video-input">
+                            <input type="text" id="youtubeUrl" placeholder="Paste YouTube URL...">
+                            <button id="loadVideoBtn" class="btn-primary">Load Video</button>
+                        </div>
+                        <div id="videoPlayer">
+                            <iframe id="youtubeIframe" width="100%" height="400" 
+                                    src="https://www.youtube.com/embed/jfKfPfyJRdk?enablejsapi=1&autoplay=0" 
+                                    frameborder="0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen>
+                            </iframe>
+                            <p class="embed-note">Some videos don’t allow embedding — try a different video if it doesn't play.</p>
+                            <div class="quick-loads">
+                                <button class="btn-small" onclick="loadQuickVideo('jfKfPfyJRdk')">Lofi Radio</button>
+                                <button class="btn-small" onclick="loadQuickVideo('5qap5aO4i9A')">Study Music</button>
+                                <button class="btn-small" onclick="loadQuickVideo('6JYIGclVQdw')">Pomodoro</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="focus-sidebar">
+                        <h3>Your Tasks</h3>
+                        <ul id="focusTasksList"></ul>
+                        
+                        <div class="timer-status">
+                            <p>Timer: <span id="focusTimerStatus">Not started</span></p>
+                        </div>
+
+                        <div class="music-status">
+                            <p id="focusMusicStatus">No music playing</p>
+                        </div>
+
+                        <button id="toggleStickyWidget" class="btn-primary small">Sticky Notes</button>
+                        <div id="stickyWidget" class="sticky-widget" style="display:none;">
+                            <div class="sticky-widget-header">
+                                <h4>Sticky Notes</h4>
+                                <div class="sticky-widget-controls">
+                                    <button id="prevStickyBtn" class="btn-primary small">‹ Prev</button>
+                                    <button id="nextStickyBtn" class="btn-primary small">Next ›</button>
+                                </div>
+                                <div class="sticky-widget-actions">
+                                    <button id="addStickyWidgetBtn" class="btn-primary small">+ Add</button>
+                                    <button id="closeStickyWidget" class="close">×</button>
+                                </div>
+                            </div>
+                            <div id="stickyWidgetContent" class="sticky-grid widget-grid"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- SETTINGS PAGE -->
+            <section id="page-settings" class="page">
+                <h1>Settings</h1>
+                <div class="card settings-card">
+                    <div class="setting-row">
+                        <label class="setting-label">Browser Notifications</label>
+                        <div>
+                            <input type="checkbox" id="settingNotifications"> 
+                            <button id="requestPermissionBtn" class="btn-primary small">Request Permission</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Tab-switch Notifications</label>
+                        <input type="checkbox" id="settingTabSwitch">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Max Active Tasks</label>
+                        <select id="settingMaxTasks">
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Pomodoro Focus (minutes)</label>
+                        <input type="number" id="settingPomodoroFocus" min="1" max="120" value="25">
+                    </div>
+
+                    <div class="setting-row">
+                        <label class="setting-label">Pomodoro Break (minutes)</label>
+                        <input type="number" id="settingPomodoroBreak" min="1" max="60" value="5">
+                    </div>
+
+                    <div class="setting-row">
+                        <button id="saveSettingsBtn" class="btn-primary">Save Settings</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Audio Elements (hidden) -->
+    <audio id="audioPlayer" loop></audio>
+
+    <script src="timer.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
